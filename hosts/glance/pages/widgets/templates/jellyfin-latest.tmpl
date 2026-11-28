@@ -141,6 +141,8 @@
                 {{ $itemID = $seriesID }}
                 {{ $title = $seriesTitle }}
               {{ end }}
+            {{ else if eq $mediaType "Season" }}
+              {{ if $item.Exists "SeriesName" }}{{ $title = $item.String "SeriesName" }}{{ end }}
             {{ else if eq $mediaType "MusicAlbum" }}
               {{ $artist = $item.String "AlbumArtist" }}
             {{ end }}
@@ -149,9 +151,9 @@
             {{ $thumbURL := "" }}
             {{ if not (eq $playPercentage "") }}
               {{/* $thumbURL = concat $baseURL "/Items/" $itemID "/Images/Primary?api_key=" $apiKey "&percentPlayed=" $playPercentage */}}
-              {{ $thumbURL = concat $baseURL "/Items/" $itemID "/Images/Primary?fillWidth=220&fillHeight=330&quality=85" }}
+              {{ $thumbURL = concat $baseURL "/Items/" $itemID "/Images/Primary?fillWidth=400&fillHeight=600&quality=90" }}
             {{ else }}
-              {{ $thumbURL = concat $baseURL "/Items/" $itemID "/Images/Primary?fillWidth=220&fillHeight=330&quality=85" }}
+              {{ $thumbURL = concat $baseURL "/Items/" $itemID "/Images/Primary?fillWidth=400&fillHeight=600&quality=90" }}
             {{ end }}
 
             <a class="card widget-content-frame" href="{{ $linkURL | safeURL }}">
@@ -207,6 +209,9 @@
                       <li class="size-h6 color-subdue text-truncate">{{ $episodeTitle }}</li>
                     {{ else if eq $mediaType "Series" }}
                      <li class="text-truncate">{{ $title }}</li>
+                     {{ else if eq $mediaType "Season" }}
+                      <li class="text-truncate">{{ $title }}</li>
+                      <li class="size-h6 color-subdue text-truncate">{{ $episodeTitle }}</li>
                     {{ else if eq $mediaType "MusicAlbum" }}
                       <ul class="list-horizontal-text flex-nowrap">
                         <li class="color-primary text-truncate">{{ $artist }}</li>

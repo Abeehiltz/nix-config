@@ -17,6 +17,10 @@
           ];
         }
         {
+          type = "calendar";
+          first-day-of-week = "monday";
+        }
+        {
           type = "weather";
           location = "Luxembourg, Luxembourg";
           units = "metric";

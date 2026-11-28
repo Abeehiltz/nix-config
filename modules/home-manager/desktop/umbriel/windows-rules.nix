@@ -44,18 +44,18 @@
     }
     {
       match = {
+        app_id = "steam.*";
+      };
+      default_workspace = "steam";
+    }
+    {
+      match = {
         app_id = "steam";
         title = "Steam Big Picture Mode";
       };
 
       default_focused = true;
       default_fullscreen = true;
-      default_workspace = "steam";
-    }
-    {
-      match = {
-        app_id = "steam.*";
-      };
       default_workspace = "steam";
     }
     # Discord

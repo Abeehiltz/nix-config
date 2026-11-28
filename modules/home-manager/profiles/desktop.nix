@@ -17,6 +17,7 @@
     ../services/cliphist
 
     ../theming/stylix
+    ../theming/mpvpaper
   ];
 
   xdg.userDirs = {
@@ -37,6 +38,8 @@
     fira-code
     fira-code-symbols
     nerd-fonts.fira-code
+
+    wlr-randr
 
     #inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
     # affinity-nix https://github.com/mrshmllow/affinity-nix

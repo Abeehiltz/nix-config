@@ -8,6 +8,7 @@
     ./notifications.nix
     ./services.nix
     #    ./theming.nix
+    ./plugins.nix
     ./shell.nix
   ];
 

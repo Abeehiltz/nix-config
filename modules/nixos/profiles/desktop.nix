@@ -70,6 +70,8 @@
     # for iPhone
     libimobiledevice
 
+    pulseaudio
+
     # configure python
     (python3.withPackages (
       python-pkgs: with python-pkgs; [

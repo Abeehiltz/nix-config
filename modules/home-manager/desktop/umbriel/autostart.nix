@@ -5,6 +5,7 @@
       "vesktop"
       "steam"
       "obsidian"
+      "umbriel msg dpms-off HDMI-A-1"
     ];
   };
 }

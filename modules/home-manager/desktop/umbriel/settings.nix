@@ -27,6 +27,11 @@
             0
           ];
         };
+        "DENON, Ltd. DENON-AVR 0x01010101" = {
+          mode = "3840x2160@60";
+          scale = 2.0;
+          workspaces = [ "steam" ];
+        };
       };
       environment = {
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";

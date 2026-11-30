@@ -15,7 +15,10 @@
     ./workspaces.nix
   ];
 
-  programs.umbriel.settings.include.optional.files = [ "~/.config/umbriel/noctalia.toml" ];
+  programs.umbriel.settings.include.optional.files = [
+    "~/.config/umbriel/noctalia.toml"
+    "~/.config/umbriel/noctalia-shaders.toml"
+  ];
 
   xdg.portal = {
     enable = true;

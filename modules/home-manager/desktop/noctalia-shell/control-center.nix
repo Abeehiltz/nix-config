@@ -8,11 +8,11 @@
 
     shortcuts = [
       { type = "notification"; }
-      { type = "nightlight"; }
-      { type = "wallpaper"; }
       { type = "dark_mode"; }
+      { type = "nightlight"; }
+      { type = "noctalia/mpvpaper:shortcut"; }
       { type = "system"; }
-      { type = "screen-time"; }
+      { type = "barrulus/umbriel-shaders:open"; }
     ];
   };
 }

@@ -2,6 +2,7 @@
   programs.umbriel.settings.window_rule = [
     {
       blur = true;
+      blur_ignore_alpha = 0.6;
       blur_optimized = true;
     }
     # maximise by default if alone

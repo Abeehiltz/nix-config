@@ -122,6 +122,8 @@
     "Mod+Ctrl+Shift+Right" = "window-move-to-output-right";
     "Mod+Tab" = "window-focus-last";
 
+    "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+
     # Workspaces
     # Move the whole workspace, retaining its name, layout, and windows.
     # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"

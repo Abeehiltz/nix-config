@@ -22,7 +22,9 @@
     inetutils
     terraform
 
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
+    #    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
     mcp-nixos
   ];
   home.file.".pi/agent/mcp.json".text = builtins.toJSON {

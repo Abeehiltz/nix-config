@@ -26,5 +26,10 @@
       remember_last_region = true;
       region_modifier = "shift";
     };
+
+    window_switcher = {
+      style = "grid";
+      mru = true;
+    };
   };
 }

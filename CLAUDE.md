@@ -21,18 +21,8 @@ A Nix flake that manages:
 
 Never run `switch`, `sudo`, deploys, or `nix flake update` yourself. Ask the user to run them.
 
-### Verification (required after editing any `.nix` file)
-1. `git add` new files, because flakes only see tracked files.
-2. Format the files you edited.
-3. `nix flake check`.
-4. Build every config your change touches:
-   - `modules/home-manager/**` or `home/abee/abeeNix/**`: the Home Manager build
-   - `modules/nixos/**` (except `server/`) or `hosts/abeeNix/**`: the abeeNix system build
-   - `modules/nixos/server/**` or `hosts/<server>/**`: that server's build
-   - `flake.nix` or `pkgs/**`: all of the above that use it
-   - Darwin-only files: you can't build them here, so say they are unverified.
-
-Report what you actually ran. If a build wasn't run, say so.
+### Verification
+After editing any `.nix` file, run the `nix-verify` skill (format, flake check, and the builds for the touched paths).
 
 ## Architecture
 - `flake.nix` defines `mkNixosConfiguration`, `mkDarwinConfiguration` and `mkHomeConfiguration`. Each one loads `./hosts/<hostname>` or `./home/<username>/<hostname>` and passes these via `specialArgs`/`extraSpecialArgs`: `inputs`, `outputs`, `hostname`, `username`, `themeFolder` (`./theming`), and a module-root path (`nixosModules`, `darwinModules`, or `hmModules`).
@@ -63,24 +53,7 @@ Report what you actually ran. If a build wasn't run, say so.
 - Don't enable new modules on hosts without being asked.
 - Don't leave this folder unless clearly asked to.
 - Before a non-trivial change, find how nixpkgs or the upstream project does it and follow that shape.
-- Update `README.md` (following "Writing the README" below) when you add, remove, or move a module, a host, or a profile, or when you change the desktop, shell, or file manager.
+- Update `README.md` when you add, remove, or move a module, a host, or a profile, or when you change the desktop, shell, or file manager. Use the `readme-update` skill.
 
 ## Adding an application
-Adding an app does **not** automatically mean creating a module. Go through these in order and stop at the first match:
-1. Use the nixos MCP to search Home Manager options for `programs.<name>` and `services.<name>`. Don't guess from memory.
-2. If an option exists, create a module:
-   - Pick a category: `terminal/` (CLI and shell), `programs/` (GUI), `services/` (user services and timers), `desktop/` (compositor and shell), `theming/`.
-   - Create `<category>/<name>/default.nix`, copying the shape of a sibling (for example `terminal/ssh`, `programs/kitty`).
-   - Import it from the matching profile (`base.nix` means everywhere, including Darwin). If no profile fits, ask before importing it from a host or home file.
-3. If no option exists, add `pkgs.<name>` to `home.packages` in the best-fitting profile (`desktop.nix` for GUI apps, `dev.nix` for dev tools, …). That's one line and no new file.
-4. Only create a package in `pkgs/` if the app isn't in nixpkgs at all.
-
-The same order applies to system-level apps: check NixOS `programs.<name>` / `services.<name>` first, and only then use `environment.systemPackages`. Then run the Verification steps above.
-
-Report which path you took and why (for example "no programs.foo option, added to desktop.nix").
-
-## Writing the README
-- State the active desktop, file manager, and shell.
-- Explain the project layout for a reader who is fairly new to Nix and NixOS.
-- Don't document options or hosts that don't exist. Check against the repo.
-- Keep it under about 60 lines. Link to directories instead of listing modules. The current README still lists modules, so restructure it the next time you edit it.
+To add an app, package, or service, use the `add-app` skill. It decides between a Home Manager or NixOS module, a `home.packages` line, and a `pkgs/` package. Report which path you took and why.

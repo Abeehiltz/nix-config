@@ -136,6 +136,7 @@
           };
           modules = [
             stylix.homeModules.stylix
+            sops-nix.homeManagerModules.sops
             ./home/${username}/${hostname}
           ];
         };

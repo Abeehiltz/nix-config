@@ -13,3 +13,7 @@ creation_rules:
       - age: 
         - *abee
         - *dmz-reverse-proxy
+  - path_regex: secrets/abeeNix\.yaml$
+    key_groups:
+      - age: 
+        - *abee

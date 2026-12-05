@@ -57,6 +57,10 @@
 
     plugins.obsidian = "${config.programs.claude-code.marketplaces.obsidian-skills}/plugins/obsidian";
 
+    # Global personal skills, linked into ~/.claude/skills/<name>. Each value is
+    # a directory containing SKILL.md (source: modules/home-manager/programs/claude-skills).
+    skills.home-assistant-conventions = ../programs/claude-skills/home-assistant-conventions;
+
     # Secrets are decrypted by sops-nix into the runtime dir. The Nix store
     # is world-readable, so the wrappers below read them at runtime and the
     # values never land in the store.

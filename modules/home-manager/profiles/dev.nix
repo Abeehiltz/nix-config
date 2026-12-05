@@ -67,8 +67,17 @@
 
       # Browser automation. The nixpkgs wrapper sets PLAYWRIGHT_BROWSERS_PATH to
       # its own bundled Chromium, so no browser download happens at runtime.
+      # PLAYWRIGHT_MCP_HEADLESS=false forces a headed browser. Without it, Playwright
+      # falls back to headless on Linux when DISPLAY is unset. Claude Desktop does not
+      # pass DISPLAY to MCP child processes, so it is set here for the X0 socket.
       playwright = {
         command = lib.getExe pkgs.playwright-mcp;
+        env = {
+          PLAYWRIGHT_MCP_HEADLESS = "false";
+          DISPLAY = ":0";
+          # Snapshots and console logs go to the cache, not the repo working directory.
+          PLAYWRIGHT_MCP_OUTPUT_DIR = "${config.xdg.cacheHome}/playwright-mcp";
+        };
       };
 
       home-assistant = {

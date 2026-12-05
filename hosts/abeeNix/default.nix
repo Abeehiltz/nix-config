@@ -18,6 +18,7 @@
     "${nixosModules}/programs/1password"
     "${nixosModules}/programs/lact"
     "${nixosModules}/programs/xivlauncher-rb"
+    "${nixosModules}/services/sunshine"
     #"${nixosModules}/services/llama-cpp"
 
     # Hardware includes

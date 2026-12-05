@@ -59,6 +59,21 @@
       default_fullscreen = true;
       default_workspace = "steam";
     }
+    # Steam Big Picture streamed through Sunshine. default_output is ignored
+    # when the "sunshine" virtual output does not exist, so local use is unchanged.
+    {
+      match = {
+        app_id = "^steam$";
+        title = "[Bb]ig [Pp]icture";
+      };
+      default_output = "sunshine";
+      default_fullscreen = true;
+    }
+    # Proton games streamed through Sunshine
+    {
+      match.app_id = "^steam_app_";
+      default_output = "sunshine";
+    }
     # Discord
     {
       match = {

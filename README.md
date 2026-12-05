@@ -22,7 +22,7 @@ It also manages all my containers and VM with NixOS on Proxmox.
 
 ### Modules Structure
 - **Terminal**: fish shell, starship prompt, zoxide, eza, fd, fzf, jq, git, ssh, neovim, btop, fastfetch
-- **Programs**: kitty terminal, zen-browser, luciole, vesktop, obs-studio, obsidian
+- **Programs**: kitty terminal, zen-browser, luciole, vesktop, discord, obs-studio, obsidian
 - **Services**: rsync-backups, cliphist, sunshine (game streaming to Moonlight clients)
 - **Desktop**: Umbriel desktop environment, Noctalia shell
 - **Theming**: stylix theming

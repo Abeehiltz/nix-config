@@ -10,6 +10,7 @@
     ../programs/zen-browser
     ../programs/luciole
     ../programs/vesktop
+    ../programs/discord
     ../programs/obs-studio
     ../programs/obsidian
 

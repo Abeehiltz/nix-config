@@ -89,6 +89,17 @@
         );
       };
 
+      # Donetick tasks. Streamable HTTP endpoint with a bearer token, bridged to
+      # stdio via mcp-remote so Claude Code and Claude Desktop can both use it.
+      donetick = {
+        command = lib.getExe (
+          pkgs.writeShellScriptBin "donetick-mcp" ''
+            export DONETICK_TOKEN="$(cat ${config.sops.secrets.donetick_access_token.path})"
+            exec ${pkgs.nodejs}/bin/npx -y mcp-remote https://tasks.abeehiltz.com/mcp --header "Authorization: Bearer ''${DONETICK_TOKEN}"
+          ''
+        );
+      };
+
       paperless = {
         command = lib.getExe (
           pkgs.writeShellScriptBin "paperless-mcp" ''
@@ -139,6 +150,7 @@
     secrets = {
       paperless_api_key = { };
       home_assistant_mcp_url = { };
+      donetick_access_token = { };
     };
   };
 }

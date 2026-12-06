@@ -104,6 +104,19 @@
         );
       };
 
+      # Blender Lab MCP server (stdio). It relays to the "MCP" add-on running in
+      # Blender on localhost:9876 (defaults). Pinned to a commit of projects.blender.org.
+      blender = {
+        command = lib.getExe pkgs.uv;
+        args = [
+          "tool"
+          "run"
+          "--from"
+          "git+https://projects.blender.org/lab/blender_mcp.git@dbbf836ad4b1025f14a2b3b504c43903f39e0b04#subdirectory=mcp"
+          "blender-mcp"
+        ];
+      };
+
       paperless = {
         command = lib.getExe (
           pkgs.writeShellScriptBin "paperless-mcp" ''

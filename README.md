@@ -19,17 +19,19 @@ It also manages all my containers and VM with NixOS on Proxmox.
 - **abeeNix**: NixOS system with Umbriel desktop environment
 - **BabeeMac**: nix-darwin system (not actively configured in this repo)
 - **glance**: NixOS LXC container with the Glance dashboard application deployed in Proxmox.
+- **dmz-reverse-proxy**: NixOS LXC container running the reverse proxy, deployed in Proxmox.
 
-### Modules Structure
-- **Terminal**: fish shell, starship prompt, zoxide, eza, fd, fzf, jq, git, ssh, neovim, btop, fastfetch
-- **Programs**: kitty terminal, zen-browser, luciole, vesktop, discord, obs-studio, obsidian
-- **Services**: rsync-backups, cliphist, sunshine (game streaming to Moonlight clients)
-- **Desktop**: Umbriel desktop environment, Noctalia shell
-- **Theming**: stylix theming
-- **Development**: k9s, lazygit, talosctl, kompose, kubectl, kubernetes-helm, ansible, openvpn, dnsutils, openssl, inetutils
-- **Gaming**: steam, 1password, lact, xivlauncher-rb
-- **Media**: Various media tools
-- **Security**: 1password integration
+### Layout
+Each module is one folder with a `default.nix`. A module is turned on by importing it.
+- [hosts/](./hosts): system config, one folder per host
+- [home/abee/](./home/abee): Home Manager (user) config, one folder per host
+- [modules/nixos/](./modules/nixos): system modules (`desktop`, `programs`, `services`, `server`, `profiles`)
+- [modules/home-manager/](./modules/home-manager): user modules (`desktop`, `programs`, `services`, `terminal`, `theming`)
+- [modules/home-manager/profiles/](./modules/home-manager/profiles): groups of user modules by topic (base, desktop, dev, gaming, media, onepassword)
+- [modules/darwin/](./modules/darwin): nix-darwin modules
+- [pkgs/](./pkgs): custom packages
+- [theming/](./theming): theme assets and README screenshots
+- [secrets/](./secrets): sops-nix encrypted secrets, one file per server
 
 ## Commands to remember:
 ### For desktop

@@ -87,6 +87,28 @@
                 }
               ];
             }
+            {
+              title = "Gaming";
+              links = [
+                {
+                  title = "SteamGridDB";
+                  url = "https://www.steamgriddb.com/";
+                }
+                {
+                  title = "Gacha Setup";
+                  url = "https://gacha-setup.pages.dev/";
+                }
+              ];
+            }
+            {
+              title = "3D";
+              links = [
+                {
+                  title = "Open3DLab";
+                  url = "https://open3dlab.com/";
+                }
+              ];
+            }
           ];
         }
       ];

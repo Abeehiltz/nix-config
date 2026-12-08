@@ -37,18 +37,21 @@ let
           # Pick an active workspace on another output, preferring the focused one.
           target=$(umbriel workspaces --json \
             | jq -r --arg out "$name" \
-              '[.[] | select(.active and .output != $out)] | sort_by(.focused | not) | .[0] | "\(.name)/\(.output)"' \
+              '[.[] | select(.active and .output != $out)] | sort_by(.focused | not) | .[0] | select(. != null) | "\(.index) \(.output)"' \
             2>/dev/null || true)
+          read -r target_index target_output <<<"$target" || true
 
           # Move leftover stream windows off the virtual output so Umbriel does not
           # send them back when an output with the same name reappears.
-          if [ -n "$target" ] && [ "$target" != "null/null" ]; then
+          # A bare number is a workspace name, so select the target by position.
+          if [ -n "$target_index" ] && [ -n "$target_output" ]; then
             umbriel windows --json \
               | jq -r --arg out "$name" \
                 '.[] | select((.output // "") == $out) | .id' \
               | while read -r id; do
                   umbriel msg window-focus "$id" || true
-                  umbriel msg window-move-to-workspace-silent "$target" || true
+                  umbriel msg window-move-to-workspace-silent \
+                    --index "$target_index" --output "$target_output" || true
                 done
           fi
 

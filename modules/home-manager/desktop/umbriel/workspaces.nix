@@ -2,11 +2,11 @@
   programs.umbriel.settings.workspace = [
     {
       name = "steam";
-      output = "Microstep MPG322UX OLED 0x01010101";
+      home_output = "Microstep MPG322UX OLED 0x01010101";
     }
     {
       name = "discord";
-      output = "Acer Technologies XB271HU A #ASO7TBPV1Ovd";
+      home_output = "Acer Technologies XB271HU A #ASO7TBPV1Ovd";
     }
   ];
 }

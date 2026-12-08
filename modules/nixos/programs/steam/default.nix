@@ -4,7 +4,6 @@
   ...
 }:
 {
-  #  nixpkgs.overlays = [ inputs.millennium.overlays.default ];
   # Add gamescope
   programs.gamescope = {
     enable = true;
@@ -14,7 +13,7 @@
   # Steam gaming platform configuration
   programs.steam = {
     enable = true;
-    #   package = pkgs.millennium-steam;
+    #   package = pkgs.steamWithMillennium;
     protontricks.enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;

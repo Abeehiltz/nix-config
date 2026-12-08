@@ -68,8 +68,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -101,7 +99,6 @@
       nvf,
       dw-proton,
       nixos-xivlauncher-rb,
-      millennium,
       stylix,
       ...
     }@inputs:

@@ -4,7 +4,6 @@ My nix config
 ## Screenshots
 ![desktop screenshot with kitty terminal using fastfetch](./theming/screenshot1.png?raw=true)
 
-
 ## Programs used
 Shell: fish
 Terminal: kitty + Starship
@@ -34,6 +33,13 @@ Each module is one folder with a `default.nix`. A module is turned on by importi
 - [secrets/](./secrets): sops-nix encrypted secrets, one file per server
 
 ## Commands to remember:
+### Before the first Home Manager build
+The [Phoebe cursor](./pkgs/phoebe-cursor) can't be redistributed, so its archive is not in this repo.
+Get `phoebe_cursor.zip` from the artist and add it to the Nix store, or the build fails:
+```bash
+nix-store --add-fixed sha256 ./phoebe_cursor.zip
+```
+
 ### For desktop
 ```bash
 # Update flakes 
@@ -57,7 +63,6 @@ nixos-rebuild switch --flake .#glance --target-host root@<container-ip> --build-
 
 # Afterwards
 nixos-rebuild switch --flake .#glance --target-host abee@<container-ip> --build-host localhost --sudo
-
 ```
 
 ## Inspirations

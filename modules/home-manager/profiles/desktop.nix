@@ -32,6 +32,7 @@
     iloader
     telegram-desktop
     outputs.packages.${pkgs.stdenv.hostPlatform.system}.ani2xcur
+    outputs.packages.${pkgs.stdenv.hostPlatform.system}.phoebe-cursor # cursor theme set in desktop/umbriel
     brave
 
     # Fonts

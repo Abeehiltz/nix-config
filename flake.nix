@@ -197,6 +197,9 @@
       packages.x86_64-linux.ani2xcur = (pkgsFor "x86_64-linux").callPackage ./pkgs/ani2xcur {
         src = inputs.ani2xcur-src;
       };
+      packages.x86_64-linux.phoebe-cursor = (pkgsFor "x86_64-linux").callPackage ./pkgs/phoebe-cursor {
+        inherit (self.packages.x86_64-linux) ani2xcur;
+      };
 
       # Configure formatter
       formatter.x86_64-linux = (pkgsFor "x86_64-linux").nixfmt-rs;

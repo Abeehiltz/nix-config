@@ -49,6 +49,11 @@
       repeat = false;
     };
 
+    "Mod+Shift+W" = {
+      action = "spawn skwd-wall-v2";
+      repeat = false;
+    };
+
     # Open Overview
     "Mod+O" = {
       action = "overview-toggle";

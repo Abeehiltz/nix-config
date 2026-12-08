@@ -1,5 +1,0 @@
-{
-  programs.mpvpaper = {
-    enable = true;
-  };
-}

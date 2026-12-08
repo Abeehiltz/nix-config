@@ -17,6 +17,7 @@
     "${nixosModules}/programs/steam"
     "${nixosModules}/programs/1password"
     "${nixosModules}/programs/lact"
+    "${nixosModules}/programs/skwd-wall"
     "${nixosModules}/programs/xivlauncher-rb"
     "${nixosModules}/services/sunshine"
     #"${nixosModules}/services/llama-cpp"

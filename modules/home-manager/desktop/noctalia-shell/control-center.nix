@@ -10,7 +10,6 @@
       { type = "notification"; }
       { type = "dark_mode"; }
       { type = "nightlight"; }
-      { type = "noctalia/mpvpaper:shortcut"; }
       { type = "system"; }
       { type = "barrulus/umbriel-shaders:open"; }
     ];

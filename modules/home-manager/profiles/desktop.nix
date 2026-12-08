@@ -18,7 +18,6 @@
     ../services/cliphist
 
     ../theming/stylix
-    ../theming/mpvpaper
   ];
 
   xdg.userDirs = {

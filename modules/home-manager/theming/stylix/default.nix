@@ -19,6 +19,14 @@
       #       "default"
       #    ];
     };
+    # GTK icon theme. Noctalia resolves application icons through it.
+    icons = {
+      enable = true;
+      package = pkgs.papirus-icon-theme;
+      dark = "Papirus-Dark";
+      light = "Papirus-Light";
+    };
+
     # Optional extras
     fonts = {
       monospace = {

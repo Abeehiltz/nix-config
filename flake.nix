@@ -88,12 +88,6 @@
     };
 
     llm-agents.url = "github:numtide/llm-agents.nix";
-
-    # Wallpaper manager; the nix branch packages the release binaries
-    skwd-wall = {
-      url = "github:liixini/skwd-wall/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =

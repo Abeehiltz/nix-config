@@ -49,8 +49,9 @@
       repeat = false;
     };
 
+    # Wallpaper Engine picker (W Engine plugin for Noctalia)
     "Mod+Shift+W" = {
-      action = "spawn skwd-wall-v2";
+      action = "spawn noctalia msg panel-toggle tadomika_ari/w-engine:w-engine-panel";
       repeat = false;
     };
 

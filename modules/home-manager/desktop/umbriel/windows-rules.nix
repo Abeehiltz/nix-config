@@ -34,6 +34,13 @@
         anchor = "bottom_right";
       };
     }
+    # Steam's windows share one CEF GPU process. Umbriel sends a hidden X11
+    # window a frame callback only every 100 ms, so the Steam client sitting on
+    # another workspace stalls the in-game overlay. Keep it drawing at full rate.
+    {
+      match.app_id = "^steam$";
+      background_render = true;
+    }
     # Game opening weird new windows, now open as floating windows instead.
     {
       match = {

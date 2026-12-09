@@ -71,7 +71,7 @@
       action = "window-toggle-floating";
       repeat = false;
     };
-    "Mod+Shift+T" = {
+    "Mod+Shift+C" = {
       action = "window-focus-switch-floating";
       repeat = false;
     };
@@ -83,22 +83,23 @@
       action = "window-toggle-maximize-to-edges";
       repeat = false;
     };
-    "Mod+Shift+F" = {
+    "Mod+F11" = {
       action = "window-toggle-fullscreen";
       repeat = false;
     };
-    "Mod+F" = {
-      action = "window-toggle-maximize";
-      repeat = false;
-    };
     "Mod+R" = "window-cycle-primary-extent";
-    "Mod+Shift+R" = "window-cycle-primary-extent-back";
+    "Mod+Shift+R" = "window-cycle-secondary-extent";
+    "Mod+Ctrl+R" = "window-cycle-primary-extent-back";
     "Mod+Minus" = "window-modify-primary-extent -0.02";
     "Mod+Equal" = "window-modify-primary-extent +0.02";
-    "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
-    "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
-    "Mod+Comma" = "window-consume-left";
-    "Mod+Period" = "window-consume-right";
+    "Mod+Shift+Minus" = "window-modify-secondary-extent -0.02";
+    "Mod+Shift+Equal" = "window-modify-secondary-extent +0.02";
+    "Mod+F" = "window-set-primary-extent 1.0";
+    "Mod+Shift+F" = "window-set-secondary-extent 1.0";
+    "Mod+H" = "window-set-primary-extent 0.5";
+    "Mod+Shift+H" = "window-set-secondary-extent 0.5";
+    "Mod+Comma" = "window-consume-or-expel-left";
+    "Mod+Period" = "window-consume-or-expel-right";
     "Mod+Ctrl+Comma" = "window-consume-from-left";
     "Mod+Ctrl+Period" = "window-consume-from-right";
     "Mod+W" = {
@@ -124,6 +125,8 @@
     "Mod+Shift+Down" = "window-move-or-workspace-down";
     "Mod+Shift+Up" = "window-move-or-workspace-up";
     "Mod+Shift+Right" = "window-move-or-output-right";
+    "Mod+Ctrl+Left" = "output-focus-left";
+    "Mod+Ctrl+Right" = "output-focus-right";
     "Mod+Ctrl+Shift+Left" = "window-move-to-output-left";
     "Mod+Ctrl+Shift+Right" = "window-move-to-output-right";
     "Mod+Tab" = "window-focus-last";

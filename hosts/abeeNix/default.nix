@@ -11,6 +11,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./lact.nix
     "${nixosModules}/profiles/desktop.nix"
     "${nixosModules}/desktop/niri"
     "${nixosModules}/desktop/umbriel"

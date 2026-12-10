@@ -31,6 +31,14 @@
     };
   };
 
+  # greetd is Type=idle, so on a fast boot it can start before udev has
+  # finished coldplugging. The greeter compositor then fails to take every
+  # input device from logind and never retries, leaving no keyboard or mouse.
+  # Wait for udev first (bounded; "-" so a timeout never blocks the greeter).
+  systemd.services.greetd.serviceConfig.ExecStartPre = [
+    "-${pkgs.systemd}/bin/udevadm settle --timeout=10"
+  ];
+
   environment.systemPackages = with pkgs; [
     kitty
     wl-clipboard

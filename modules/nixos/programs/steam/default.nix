@@ -14,6 +14,11 @@
   programs.steam = {
     enable = true;
     #   package = pkgs.steamWithMillennium;
+    # SteamVR's vrmonitor ships an old Qt 5 with only the xcb plugin. It aborts when
+    # QT_QPA_PLATFORM is "wayland" and doesn't understand a "wayland;xcb" fallback list.
+    package = pkgs.steam.override {
+      extraEnv.QT_QPA_PLATFORM = "xcb";
+    };
     protontricks.enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;

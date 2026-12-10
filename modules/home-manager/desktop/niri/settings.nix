@@ -51,7 +51,7 @@
         XDG_SESSION_TYPE = "wayland";
         XDG_CURRENT_DESKTOP = "niri";
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
-        QT_QPA_PLATFORM = "wayland;xcb"; # xcb fallback for apps that ship Qt without the wayland plugin (SteamVR vrmonitor)
+        QT_QPA_PLATFORM = "wayland";
         NIXOS_OZONE_WL = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
       };
